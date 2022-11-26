@@ -211,7 +211,7 @@ Subject to being [overridden](#override) in a subclass.  All [methods](#method) 
 
 ### Wrapper
 
-Class or function which functions to alias or rename another class or function, and does not provide additional functionality.  A "thin" wrapper is one which does not even include much logic for mapping values.
+Class or function which exists to alias or rename another class or function, and does not provide additional functionality.  A "thin" wrapper is one which does not even include much logic for mapping values.
 
 ```python
 class Foo:
