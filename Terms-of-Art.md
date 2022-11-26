@@ -174,13 +174,13 @@ When multiple instances of the same base type (i.e. super-class*) have different
 
 ### Property
 
-Single piece of data exposed on a field, exposed via getter and/or a setter method.  Distinct from [fields](#field) in that it can be made [virtual](#virtual), and so it is possible to [override](#override) the getter or setter.  Properties can be read/write, read-only, or write-only depending on which whether the getter and/or setter are implemented.
+Single piece of data exposed on a class, exposed via getter and/or a setter method.  Distinct from [fields](#field) in that it can be made [virtual](#virtual), and so it is possible to [override](#override) the getter or setter.  Properties can be read/write, read-only, or write-only depending on which whether the getter and/or setter are implemented.
 
-N.B. Python will let you add a getter or setter in a subclass which is not present in a super class, but this is an [anti-pattern](#anti-pattern): do not do this; other languages disallow this.
+N.B. Python will let you add a getter or setter for a property in a sub-class which is not present in a super-class which contains the same property, but this is an [anti-pattern](#anti-pattern): [do not do this](Anti-patterns#changing-the-read-only-nature-of-a-property-in-a-sub-class); other languages disallow this.
 
 ### Refactor
 
-Rewriting existing code with the goal of maintaining current behavior but improving it's quality.  Code "quality" here could refer to it's structure/organization, performance, readability, alignment with [design patterns](#design-pattern), etc.
+Rewriting existing code with the goal of maintaining current behavior but improving its quality.  Code "quality" here could refer to it's structure/organization, performance, readability, alignment with [design patterns](#design-pattern), etc.
 
 ### Routine
 
