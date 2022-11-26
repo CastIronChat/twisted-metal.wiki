@@ -32,7 +32,7 @@ if isGas:
 
 ### Constructor
 
-AKA "ctor".  Method describing the creation of a class object.  Typically includes required dependencies and [initializes](initialize) class [fields](#field).
+AKA "ctor".  Method describing the creation of a class object.  Typically includes required dependencies and [initializes](#initialize) class [fields](#field).
 
 ### Dependency injection
 
