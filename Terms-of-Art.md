@@ -16,7 +16,7 @@ A class which cannot be made concrete.  Attempting to [construct](#constructor) 
 
 ### Anti-pattern
 
-A common pattern which should be avoided.  E.g. comparing Boolean variables to true:
+A common pattern which should be avoided.  [Running list of examples available here](Anti-patterns)  E.g. comparing Boolean variables to true:
 
 ```python
 # anti-pattern
