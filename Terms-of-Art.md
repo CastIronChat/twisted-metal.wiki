@@ -16,7 +16,9 @@ A class which cannot be made concrete.  Attempting to [construct](#constructor) 
 
 ### Anti-pattern
 
-A common pattern which should be avoided.  [Running list of examples available here](Anti-patterns)  E.g. comparing Boolean variables to true:
+A common pattern which should be avoided.  [Running list of examples available here](Anti-patterns).
+
+<details><summary>E.g. comparing Boolean variables to true:</summary>
 
 ```python
 # anti-pattern
@@ -27,6 +29,7 @@ if isGas == True:
 if isGas:
  pass
 ```
+</details>
 
 ### Constructor
 
@@ -50,13 +53,16 @@ A situation which is not on the [happy path](#happy-path) because it involves in
 
 ### Field
 
-Single piece of data on a class, e.g.
+Single piece of data on a class.
+
+<details><summary>Code example</summary>
 
 ```python
 class Foo:
     def __init__(self):
         self.field = "I'm a field!"
 ```
+</details>
 
 Distinct from a [property](#property) in that there is no getter/setter methods [wrapping](#wrapper) the data.  Fields cannot be [virtual](#virtual) and so cannot be [overridden](#override).
 
@@ -70,11 +76,15 @@ A named collection of instructions which may take 0 or more [parameters](#parame
 
 A Pure function is one which always returns the same value for the same inputs, and has no side-effects: none of the function [parameters](#parameter) are mutated, no class fields/properties are changed if the function is a [method](#method), and no changes to the system occur (e.g. changes to a database, configuration, etc.).
 
+<details><summary>"Ok... and?"</summary>
 Pure functions are easier to test because the lack of side-effects reduces the number of [edge cases](#edge-case).  Any [composition](#functional-composition) of Pure functions is guaranteed to also be Pure.  There is no way to declare a function as pure, nor a linter rule or test for functional purity.  Non-[static](#static) methods can be pure, but it can be easy to miss a mutation of an objects field.  Static-methods and raw functions (i.e. functions outside a class context) can be impure if they call an impure method, mutate an argument, or change a static variable.
+</details>
 
 ### Functional composition
 
-Primarily useful in Functional Programming (FP), which is a different paradigm from [Object-oriented Programming](#OOP), but @not-mike-smith is liable to talk about this so 🤷.  Composing two functions is to take the output of one function and make it an input to the other.  In Python code this looks like:
+Primarily useful in Functional Programming (FP), which is a different paradigm from [Object-oriented Programming](#OOP), but @not-mike-smith is liable to talk about this so 🤷.  Composing two functions is to take the output of one function and make it an input to the other.  
+
+<details><summary>In Python code this looks like</summary>
 
 ```python
 def halve(number):
@@ -87,6 +97,7 @@ def double(number):
 def halve_the_double(number):
     return halve(double(number))
 ```
+</details>
 
 ### Happy path
 
@@ -142,6 +153,8 @@ Argument passed to a function.
 
 Describes a parameter which is passed to a function as its value, not as the object itself.  Parameters passed by value cannot be mutated, but can be re-assigned within the function (though this is an [anti-pattern](#anti-pattern) which some languages disallow); reassigning the value in the function **will not change the value of a variable passed into the method**. Only native data types which aren't strings (e.g. Boolean, floats, etc.) can be passed by value in Python<sup>This is critical to get right, so the relevant Python Docs should be linked here</sup>.
 
+<details><summary>Code example</summary>
+
 ```python
 def add4(number: float):
     number = number + 4 # this is an anti-pattern
@@ -152,10 +165,13 @@ y = add4(x)
 # y is 9
 # x is still 5
 ```
+</details>
 
 ### Pass-by-reference
 
 Describes a parameter which is passed to a function via a reference to the instance.  Parameters passed by reference can be mutated inside the method, and that mutation will persist after the method is complete.  Objects are and strings are always passed by reference in Python
+
+<details><summary>Code example</summary>
 
 ```python
 def namesBond(obj):
@@ -165,6 +181,7 @@ x = Agent()
 namesBond(x)
 # x.name is "James Bond" now
 ```
+</details>
 
 ### Polymorphism
 
@@ -213,6 +230,8 @@ Subject to being [overridden](#override) in a subclass.  All [methods](#method) 
 
 Class or function which exists to alias or rename another class or function, and does not provide additional functionality.  A "thin" wrapper is one which does not even include much logic for mapping values.
 
+<details><summary>Code example</summary>
+
 ```python
 class Foo:
     def __init__(self):
@@ -236,6 +255,7 @@ class ThinFooWrapper:
         self.bar = self._foo.bar
         self.closing_time = self._foo.closing_time
 ```
+</details>
 
 
 ***
