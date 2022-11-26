@@ -58,7 +58,7 @@ class Foo:
         self.field = "I'm a field!"
 ```
 
-Distinct from a [property](#property) in that there is no getter/setter methods [wrapping](wrapper) the data.  Fields cannot be [virtual](#virtual) and so cannot be [overridden](#override).
+Distinct from a [property](#property) in that there is no getter/setter methods [wrapping](#wrapper) the data.  Fields cannot be [virtual](#virtual) and so cannot be [overridden](#override).
 
 <sub>Forbidden knowledge: in staticly-typed languages (e.g. C++, C#, Java, etc.) fields are stored on the stack within the object frame; properties are methods, which might be memoized but live on the heap instead of the stack.</sub>
 
@@ -132,11 +132,11 @@ Having the same name for multiple different functions.  The functions are differ
 
 ### Override
 
-Replace the behavior in a super-class with new behavior in a sub-class
+Replace the behavior of a virtual method or property in a super-class with new behavior in a sub-class.
 
 ### Parameter
 
-Argument passed to a function
+Argument passed to a function.
 
 ### Pass-by-value
 
@@ -144,7 +144,7 @@ Describes a parameter which is passed to a function as its value, not as the obj
 
 ```python
 def add4(number: float):
-    number = number + 4
+    number = number + 4 # this is an anti-pattern
     return number
 
 x = 5
@@ -167,6 +167,10 @@ namesBond(x)
 ```
 
 ### Polymorphism
+
+When multiple instances of the same base type (i.e. super-class*) have different behavior.  Polymorphism can be achieved via inheritance or composition.
+
+*<sub>Python does not have interfaces as a language feature, but in languages which do, polymorphism can be achieved by having different implementations of the same interface, even if the implementations do not share a common super-class.</sub> 
 
 ### Property
 
