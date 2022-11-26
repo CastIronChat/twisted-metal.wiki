@@ -1,6 +1,4 @@
-# Terms of Art
-
-Manually maintained (including alphabetization)
+Manually maintained (including alphabetization).  Has not been reviewed yet, reader beware!
 
 ## To Be Clarified
 
