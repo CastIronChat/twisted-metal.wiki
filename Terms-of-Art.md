@@ -207,6 +207,34 @@ Data or behavior on a class which does not have access to instance of a class.  
 
 Subject to being [overridden](#override) in a subclass.  All [methods](#method) and [property methods](#property) are virtual in Python; other languages require declaring a method as virtual before it can be overridden.  [Fields](#field) cannot be virtual.
 
+### Wrapper
+
+Class or function which functions to alias or rename another class or function, and does not provide additional functionality.  A "thin" wrapper is one which does not even include much logic for mapping values.
+
+```python
+class Foo:
+    def __init__(self):
+        self.bar = "Cheers!"
+        self.closing_time = "21:30"
+
+
+class FooWrapper:
+    def __init__(self):
+        self._foo = Foo()
+        self.bar_name = self._foo.bar
+
+    @property
+    def isOpen(now):
+        return now.isAfter(self._foo.closing_time)
+
+
+class ThinFooWrapper:
+    def __init__(self):
+        self._foo = Foo()
+        self.bar = self._foo.bar
+        self.closing_time = self._foo.closing_time
+```
+
 
 ***
 
