@@ -31,9 +31,22 @@ if isGas:
 ```
 </details>
 
+### Attribute
+
+Single piece of data on a class.  In other languages they are often called [fields](#field).
+
+<details><summary>Code example</summary>
+
+```python
+class Foo:
+    def __init__(self):
+        self.bar = "I'm an attribute!"
+```
+</details>
+
 ### Constructor
 
-AKA "ctor".  Method describing the creation of a class object.  Typically includes required dependencies and [initializes](#initialize) class [fields](#field).
+AKA "ctor".  Method describing the creation of a class object.  Typically includes required dependencies and [initializes](#initialize) class [fields](#field).  In Python, the constructor is the `__init__(self, ...)` method
 
 ### Dependency injection
 
@@ -53,20 +66,24 @@ A situation which is not on the [happy path](#happy-path) because it involves in
 
 ### Field
 
-Single piece of data on a class.
+Single piece of data on a class.  In Python they are called [Attributes](#attribute).
 
 <details><summary>Code example</summary>
 
 ```python
 class Foo:
     def __init__(self):
-        self.field = "I'm a field!"
+        self.field = "I'm an attribute, dammit!"
 ```
 </details>
 
 Distinct from a [property](#property) in that there is no getter/setter methods [wrapping](#wrapper) the data.  Fields cannot be [virtual](#virtual) and so cannot be [overridden](#override).
 
-<sub>Forbidden knowledge: in staticly-typed languages (e.g. C++, C#, Java, etc.) fields are stored on the stack within the object frame; properties are methods, which might be memoized but live on the heap instead of the stack.</sub>
+<details><summary>Forbidden knowledge</summary>
+
+In staticly-typed languages (e.g. C++, C#, Java, etc.) fields are stored on the stack within the object frame; properties are methods, which might be memoized but live on the heap instead of the stack.
+
+</details>
 
 ### Function
 
@@ -109,7 +126,7 @@ Of a [function](#function) or [routine](#routine), given the same inputs, will h
 
 ### Immutable
 
-Of data (e.g. class [fields](#field)), cannot be changed.  Once it is set, it cannot be updated.  This is extremely difficult to do in Python, so not a pattern we will likely use.  Immutability is key to some programming paradigms like writing [Pure](#function-purity) functions.
+Of data (e.g. class [fields](#field)), cannot be changed.  Once it is set, it cannot be updated.  This is extremely difficult to do in Python classes, so not a pattern we will likely use, however strings in Python are immutable.  Tuples are also immutable, but the contents of a tuple might not be, so while the object being referenced in a tuple cannot be swapped for another reference, the object can be mutated.  Immutability is key to some programming paradigms like writing [Pure](#function-purity) functions.
 
 ### Initialize
 
@@ -117,7 +134,7 @@ Setting the value of a variable for the first time.  In Python there is no disti
 
 ### Interface
 
-Definition of the contract for a class, but contains no implementation.  Includes the [properties](#property) and [methods](#method) including the entire [method signature](#signature).  Python does not have a interface structure in the language, but [abstract](#abstract-class) base classes can be used for this purpose.  Common convention is that interfaces are named in the same way as classes, but with "I" prepended, e.g. "IFoo" for the interface of a "Foo" class.
+Definition of the contract for a class, but contains no implementation.  Includes the [properties](#property) and [methods](#method) including the entire [method signature](#signature).  Python uses [Protocol](https://peps.python.org/pep-0544/) instead, or an [abstract](#abstract-class) base classes can be used instead.  Common convention is that interfaces are named in the same way as classes, but with "I" prepended, e.g. "IFoo" for the interface of a "Foo" class.
 
 ### IoC
 
@@ -139,7 +156,7 @@ Object-oriented programming
 
 ### Overload
 
-Having the same name for multiple different functions.  The functions are differentiated by the [signature](#signature), and the correct implementation is chosen by the programming language based on the number (and in staticly-typed languages, the type) of parameters.  Technically, defining a default value of a parameter creates an overload since the function can be called without that parameter being supplied.  It is an [anti-pattern](#anti-pattern) bordering on mortal sin to have overloads of a function behave drastically different; ideally all overrides should share a common implementation with defaults for missing parameters following the [Principle of Least Surprise](#principle-of-least-surprise).
+Having the same name for multiple different functions.  The functions are differentiated by the [signature](#signature), and the correct implementation is chosen by the programming language based on the number (and in staticly-typed languages, the type) of parameters.  It is an [anti-pattern](#anti-pattern) bordering on mortal sin to have overloads of a function behave drastically different; ideally all overrides should share a common implementation with defaults for missing parameters following the [Principle of Least Surprise](#principle-of-least-surprise).
 
 ### Override
 
@@ -151,7 +168,7 @@ Argument passed to a function.
 
 ### Pass-by-value
 
-Describes a parameter which is passed to a function as its value, not as the object itself.  Parameters passed by value cannot be mutated, but can be re-assigned within the function (though this is an [anti-pattern](#anti-pattern) which some languages disallow); reassigning the value in the function **will not change the value of a variable passed into the method**. Only native data types which aren't strings (e.g. Boolean, floats, etc.) can be passed by value in Python<sup>This is critical to get right, so the relevant Python Docs should be linked here</sup>.
+Describes a parameter which is passed to a function as its value, not as the object itself.  Parameters passed by value cannot be mutated, but can be re-assigned within the function (though this is an [anti-pattern](#anti-pattern) which some languages disallow); reassigning the value in the function **will not change the value of a variable passed into the method**.  Python treats [immutable](#immutable) objects (e.g. Boolean, floats, string etc.) as pass by value in Python.
 
 <details><summary>Code example</summary>
 
@@ -169,7 +186,7 @@ y = add4(x)
 
 ### Pass-by-reference
 
-Describes a parameter which is passed to a function via a reference to the instance.  Parameters passed by reference can be mutated inside the method, and that mutation will persist after the method is complete.  Objects are and strings are always passed by reference in Python
+Describes a parameter which is passed to a function via a reference to the instance.  Parameters passed by reference can be mutated inside the method, and that mutation will persist after the method is complete.  Mutable objects are always passed by reference in Python
 
 <details><summary>Code example</summary>
 
@@ -183,11 +200,14 @@ namesBond(x)
 ```
 </details>
 
+<details><summary>Forbidden knowledge</summary>
+
+Python does neither pass-by-value nor pass-by-reference, but a secret third thing: [pass-by-assignment](https://docs.python.org/3/faq/programming.html#how-do-i-write-a-function-with-output-parameters-call-by-reference).  In practice, it is indistinguishable from: mutable objects are passed by-reference and immutable objects are passed by-value
+</details>
+
 ### Polymorphism
 
-When multiple instances of the same base type (i.e. super-class*) have different behavior.  Polymorphism can be achieved via inheritance or composition.
-
-*<sub>Python does not have interfaces as a language feature, but in languages which do, polymorphism can be achieved by having different implementations of the same interface, even if the implementations do not share a common super-class.</sub> 
+When multiple instances of the same base type (i.e. super-class) or interface (i.e. [Protocol](https://peps.python.org/pep-0544/)) have different behavior.  Polymorphism can be achieved via inheritance or composition.
 
 ### Property
 
