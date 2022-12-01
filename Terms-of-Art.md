@@ -133,7 +133,7 @@ Expected behavior with valid data and function inputs.  Differentiated from [edg
 
 ### Idempotent
 
-Of a [function](#function) or [routine](#routine), given the same inputs, will have the same result (i.e. output from the function **and** effect on the system) regardless of how many times it is re-run.  Idempotency is sometimes called at-least-once-consistency.  N.B. A [composition](#functional-composition) of idempotent functions **is not necessarily idempotent**.  All [Pure](#functional-purity) functions are idempotent; not all idempotent functions are Pure.
+Of a [function](#function) or [routine](#routine), given the same inputs, will have the same result (i.e. output from the function **and** effect on the system) regardless of how many times it is re-run.  Idempotency is sometimes called at-least-once-consistency.  N.B. A [composition](#functional-composition) of idempotent functions **is not necessarily idempotent**.  All [Pure](#function-purity) functions are idempotent; not all idempotent functions are Pure.
 
 ### Immutable
 
