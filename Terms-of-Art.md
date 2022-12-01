@@ -1,8 +1,10 @@
-Manually maintained (including alphabetization).  Has not been reviewed yet, reader beware!
+Manually maintained (including alphabetization).
 
 ## To Be Clarified
 
-Add terms here which are confusing and require explanation.  Tag the person who said them here, in Discord, or in real-life.  They're **IT** until they answer your question about what they meant.
+Add terms here which are confusing and require explanation.  Tag the person who said them here, in Discord, or in real-life.  They're **IT** until they answer your question about what they meant.  Use [MarkDown notation for Task Lists](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#task-lists) so we can see when things are finished!
+
+- [x] CRUD @not-mike-smith
 
 ## Programming and Object-Oriented Programming
 
@@ -44,9 +46,17 @@ class Foo:
 ```
 </details>
 
+### Business logic
+
+Also called domain logic;  Describes the part of the code which is encoding real-world rules or objects modeled in the software<sup>[\[wikipedia\]](https://en.wikipedia.org/wiki/Business_logic)</sup>.
+
 ### Constructor
 
 AKA "ctor".  Method describing the creation of a class object.  Typically includes required dependencies and [initializes](#initialize) class [fields](#field).  In Python, the constructor is the `__init__(self, ...)` method
+
+### CRUD
+
+Acronym for Create, Read, Update, Delete<sup>[\[wikipedia\]](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete)</sup>.  These are the basic operations for data storage.  Often"CRUD app" is used to describe and application which primarily handles these four operation without significant [Business Logic](#business-logic).
 
 ### Dependency injection
 
@@ -94,6 +104,7 @@ A named collection of instructions which may take 0 or more [parameters](#parame
 A Pure function is one which always returns the same value for the same inputs, and has no side-effects: none of the function [parameters](#parameter) are mutated, no class fields/properties are changed if the function is a [method](#method), and no changes to the system occur (e.g. changes to a database, configuration, etc.).
 
 <details><summary>"Ok... and?"</summary>
+
 Pure functions are easier to test because the lack of side-effects reduces the number of [edge cases](#edge-case).  Any [composition](#functional-composition) of Pure functions is guaranteed to also be Pure.  There is no way to declare a function as pure, nor a linter rule or test for functional purity.  Non-[static](#static) methods can be pure, but it can be easy to miss a mutation of an objects field.  Static-methods and raw functions (i.e. functions outside a class context) can be impure if they call an impure method, mutate an argument, or change a static variable.
 </details>
 
@@ -134,7 +145,7 @@ Setting the value of a variable for the first time.  In Python there is no disti
 
 ### Interface
 
-Definition of the contract for a class, but contains no implementation.  Includes the [properties](#property) and [methods](#method) including the entire [method signature](#signature).  Python uses [Protocol](https://peps.python.org/pep-0544/) instead, or an [abstract](#abstract-class) base classes can be used instead.  Common convention is that interfaces are named in the same way as classes, but with "I" prepended, e.g. "IFoo" for the interface of a "Foo" class.
+Definition of the contract for a class, but contains no implementation.  Includes the [properties](#property) and [methods](#method) including the entire [method signature](#signature).  Python uses [Protocol](https://peps.python.org/pep-0544/), or [abstract](#abstract-class) base classes can be used instead.  Common convention is that interfaces are named in the same way as classes, but with "I" prepended, e.g. "IFoo" for the interface of a "Foo" class.
 
 ### IoC
 
@@ -168,7 +179,7 @@ Argument passed to a function.
 
 ### Pass-by-value
 
-Describes a parameter which is passed to a function as its value, not as the object itself.  Parameters passed by value cannot be mutated, but can be re-assigned within the function (though this is an [anti-pattern](#anti-pattern) which some languages disallow); reassigning the value in the function **will not change the value of a variable passed into the method**.  Python treats [immutable](#immutable) objects (e.g. Boolean, floats, string etc.) as pass by value in Python.
+Describes a parameter which is passed to a function as its value, not as the object itself.  Parameters passed by value cannot be mutated, but can be re-assigned within the function (though this is an [anti-pattern](#anti-pattern) which some languages disallow); reassigning the value in the function **will not change the value of a variable passed into the method**.  Python treats [immutable](#immutable) objects (e.g. Boolean, floats, string, tuples etc.) as pass-by-value.
 
 <details><summary>Code example</summary>
 
@@ -186,7 +197,7 @@ y = add4(x)
 
 ### Pass-by-reference
 
-Describes a parameter which is passed to a function via a reference to the instance.  Parameters passed by reference can be mutated inside the method, and that mutation will persist after the method is complete.  Mutable objects are always passed by reference in Python
+Describes a parameter which is passed to a function via a reference to the instance.  Parameters passed by reference can be mutated inside the method, and that mutation will persist after the method is complete.  Mutable objects (instances of classes, lists, dicts, etc.) are always passed by reference in Python
 
 <details><summary>Code example</summary>
 
@@ -240,7 +251,7 @@ Summarized by @not-mike-smith:
 
 ### Static
 
-Data or behavior on a class which does not have access to instance of a class.  Static data and methods are in a static context, and only have a single instance.  Static, [mutable](#mutable) data are dangerous, typically it is an [anti-pattern](#anti-pattern) to change static data.
+Data or behavior on a class which does not have access to instance of a class.  Static data and methods are in a static context, and static fields only have a single instance.  Static, [mutable](#mutable) data are dangerous, typically it is an [anti-pattern](#anti-pattern) to change static data.
 
 ### Virtual
 
@@ -265,7 +276,7 @@ class FooWrapper:
         self.bar_name = self._foo.bar
 
     @property
-    def isOpen(now):
+    def isOpen(self, now):
         return now.isAfter(self._foo.closing_time)
 
 
@@ -289,7 +300,7 @@ Type of work task, a fix to deviation from specified behavior.  Ideally, it shou
 
 ### Pointed work
 
-Work which is tracked via a Story ticket which nominally has [story points](#story-points) added to it.  An idiom for work which adds a new feature as opposed to fixing a [bug](#bug), paying down [technical debt](#technical-debt), or investigating a spike<sup>[\[source\]](https://github.com/CastIronChat/twisted-metal/wiki/Works-Cited#not-mike-smith)</sup>.
+Work which is tracked via a [Story](#story) ticket which nominally has [story points](#story-points) added to it.  An idiom for work which adds a new feature as opposed to fixing a [bug](#bug), paying down [technical debt](#technical-debt), or investigating a spike<sup>[\[source\]](https://github.com/CastIronChat/twisted-metal/wiki/Works-Cited#not-mike-smith)</sup>.
 
 ### Spike
 
@@ -333,9 +344,9 @@ According to Fred Brooks, author of Mythical Man Month, this is a gross over-sim
 
 ### Chesterson's Fence
 
-> There exists in such a case a certain institution or law; let us say, for the sake of simplicity, a fence or gate erected across a road. The more modern type of reformer goes gaily up to it and says, 'I don't see the use of this; let us clear it away.' To which the more intelligent type of reformer will do well to answer: 'If you don't see the use of it, I certainly won't let you clear it away. Go away and think. Then, when you can come back and tell me that you do see the use of it, I may allow you to destroy it.<sup>[wikipedia](https://en.wikipedia.org/wiki/G._K._Chesterton#Chesterton's_fence)</sup>
-
 Paraphrased: reforms should not be made until the reasoning behind the existing state of affairs is understood
+
+> There exists in such a case a certain institution or law; let us say, for the sake of simplicity, a fence or gate erected across a road. The more modern type of reformer goes gaily up to it and says, 'I don't see the use of this; let us clear it away.' To which the more intelligent type of reformer will do well to answer: 'If you don't see the use of it, I certainly won't let you clear it away. Go away and think. Then, when you can come back and tell me that you do see the use of it, I may allow you to destroy it.<sup>[wikipedia](https://en.wikipedia.org/wiki/G._K._Chesterton#Chesterton's_fence)</sup>
 
 ### Claasen's Law
 
@@ -349,6 +360,8 @@ Paraphrased: reforms should not be made until the reasoning behind the existing 
 
 - not (A or B) = (not A) and (not B)
 - not (A and B) = (not A) or (not B)
+
+Useful for updating Boolean logic.
 
 ### Deutsch Limit
 
